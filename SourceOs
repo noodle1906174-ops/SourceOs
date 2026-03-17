@@ -1,0 +1,110 @@
+-- 👑 SourceOs GX REAL 🔥
+
+local SourceOs = {}
+
+function SourceOs:CreateWindow(config)
+    local TweenService = game:GetService("TweenService")
+    local Lighting = game:GetService("Lighting")
+
+    -- 🌫 Blur
+    local blur = Instance.new("BlurEffect")
+    blur.Size = 0
+    blur.Parent = Lighting
+    TweenService:Create(blur, TweenInfo.new(0.3), {Size = 18}):Play()
+
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Parent = game.CoreGui
+
+    -- 🧊 CONTENEDOR PRINCIPAL
+    local Main = Instance.new("Frame")
+    Main.Size = UDim2.new(0, 0, 0, 0)
+    Main.Position = UDim2.new(0.5,0,0.5,0)
+    Main.AnchorPoint = Vector2.new(0.5,0.5)
+    Main.BackgroundColor3 = Color3.fromRGB(12,12,12)
+    Main.Parent = ScreenGui
+
+    Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 12)
+
+    TweenService:Create(Main, TweenInfo.new(0.4), {
+        Size = UDim2.new(0, 500, 0, 350)
+    }):Play()
+
+    -- 🔝 TOP BAR
+    local Top = Instance.new("Frame")
+    Top.Size = UDim2.new(1,0,0,40)
+    Top.BackgroundColor3 = Color3.fromRGB(18,18,18)
+    Top.Parent = Main
+
+    Instance.new("UICorner", Top).CornerRadius = UDim.new(0, 12)
+
+    local Title = Instance.new("TextLabel")
+    Title.Size = UDim2.new(1,-50,1,0)
+    Title.Position = UDim2.new(0,10,0,0)
+    Title.Text = config.Name or "SourceOs GX"
+    Title.TextColor3 = Color3.fromRGB(255,60,60)
+    Title.BackgroundTransparency = 1
+    Title.Font = Enum.Font.GothamBold
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    Title.Parent = Top
+
+    -- ❌ CERRAR
+    local Close = Instance.new("TextButton")
+    Close.Size = UDim2.new(0,40,1,0)
+    Close.Position = UDim2.new(1,-40,0,0)
+    Close.Text = "X"
+    Close.BackgroundColor3 = Color3.fromRGB(40,0,0)
+    Close.TextColor3 = Color3.new(1,1,1)
+    Close.Parent = Top
+
+    Close.MouseButton1Click:Connect(function()
+        ScreenGui:Destroy()
+        blur:Destroy()
+    end)
+
+    -- 📂 CONTENEDOR DE BOTONES
+    local Container = Instance.new("Frame")
+    Container.Size = UDim2.new(1,-20,1,-60)
+    Container.Position = UDim2.new(0,10,0,50)
+    Container.BackgroundTransparency = 1
+    Container.Parent = Main
+
+    local Layout = Instance.new("UIListLayout")
+    Layout.Padding = UDim.new(0,10)
+    Layout.Parent = Container
+
+    local Window = {}
+
+    -- 🔥 BOTÓN PRO
+    function Window:CreateButton(cfg)
+        local Btn = Instance.new("TextButton")
+        Btn.Size = UDim2.new(1,0,0,45)
+        Btn.BackgroundColor3 = Color3.fromRGB(20,20,20)
+        Btn.Text = cfg.Name or "Button"
+        Btn.TextColor3 = Color3.new(1,1,1)
+        Btn.Font = Enum.Font.GothamBold
+        Btn.Parent = Container
+
+        Instance.new("UICorner", Btn).CornerRadius = UDim.new(0,8)
+
+        -- Hover
+        Btn.MouseEnter:Connect(function()
+            TweenService:Create(Btn, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(60,0,0)
+            }):Play()
+        end)
+
+        Btn.MouseLeave:Connect(function()
+            TweenService:Create(Btn, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(20,20,20)
+            }):Play()
+        end)
+
+        Btn.MouseButton1Click:Connect(function()
+            if cfg.Callback then cfg.Callback() end
+        end)
+    end
+
+    return Window
+end
+
+return SourceOs
